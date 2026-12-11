@@ -4,7 +4,7 @@ function Flowery:init()
     super.init(self)
 
     -- Text displayed at the bottom of the screen at the start of the encounter
-    self.text = "* The air is filled with the smell of icy flowers"
+    self.text = "* The air is filled with the scent of icy flowers"
 
     -- Battle music ("battle" is rude buster)
     self.music = "flower_man"
