@@ -73,9 +73,6 @@ end
 
     -- Register act called "Smile"
     self:registerAct("Smile")
-    -- Register party act with Ralsei called "Tell Story"
-    -- (second argument is description, usually empty)
-    self:registerAct("Tell Story", "", {"ralsei"})
 end
 
 function Flowery:onAct(battler, name)
@@ -90,28 +87,10 @@ function Flowery:onAct(battler, name)
             "* It seems the Flowery just wants\nhis friends back..."
         }
 
-    elseif name == "Tell Story" then
-        -- Loop through all enemies
-        for _, enemy in ipairs(Game.battle.enemies) do
-            -- Make the enemy tired
-            enemy:setTired(true)
-        end
-        return "* You and Ralsei told the Flowery\na bedtime story.\n* The enemies became [color:blue]TIRED[color:reset]..."
-
     elseif name == "Standard" then --X-Action
         -- Give the enemy 50% mercy
         self:addMercy(1)
-        if battler.chara.id == "ralsei" then
-            -- R-Action text
-            return "* Ralsei bowed politely.\n* The Flowery spiritually bowed\nin return."
-        elseif battler.chara.id == "susie" then
-            -- S-Action: start a cutscene (see scripts/battle/cutscenes/flowery.lua)
-            Game.battle:startActCutscene("flowery", "susie_punch")
-            return
-        else
-            -- Text for any other character (like Noelle)
-            return "* "..battler.chara:getName().." noelle looked at\nFlowery."
-        end
+        return "* "..battler.chara:getName().." looked at\nFlowery."
     end
 
     -- If the act is none of the above, run the base onAct function
