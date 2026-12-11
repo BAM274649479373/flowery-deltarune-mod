@@ -47,15 +47,6 @@ end
 
     -- Dialogue randomly displayed in the enemy's speech bubble
     self.dialogue = {
-        "So, what are you guys doing afrer this?"
-    }
-    self.dialogue = {
-        "Test speach!"
-    }
-    self.dialogue = {
-        "jarona!"
-    }
-        self.dialogue = {
         "Kris getting tired yet? No? \nYes? Doesn't matter."
     }
 
