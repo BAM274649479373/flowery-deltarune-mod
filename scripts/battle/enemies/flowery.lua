@@ -51,7 +51,7 @@ end
     }
 
     -- Check text (automatically has "ENEMY NAME - " at the start)
-    self.check = "AT 99 DF 99\n* Golden heart and blooming eye\n* Looks just like a flowery guy!"
+    self.check = "AT 99 DF 99\n* Golden heart and blooming eyes\n* Looks just like a flowery guy!"
 
     -- Text randomly displayed at the bottom of the screen each turn
     self.text = {
