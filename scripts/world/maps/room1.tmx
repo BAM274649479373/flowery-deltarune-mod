@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="12" tilewidth="40" tileheight="40" infinite="0" nextlayerid="6" nextobjectid="31">
+<map version="1.8" tiledversion="1.8.2" orientation="orthogonal" renderorder="right-down" width="20" height="12" tilewidth="40" tileheight="40" infinite="0" nextlayerid="6" nextobjectid="31">
  <editorsettings>
   <export target="room1.lua" format="lua"/>
  </editorsettings>
@@ -68,7 +68,7 @@ official music shines within
 you.</property>
    </properties>
   </object>
-  <object id="6" name="enemy" x="530" y="220" width="40" height="40">
+  <object id="6" name="enemy" x="530" y="220" width="36.921" height="66.9412">
    <properties>
     <property name="actor" value="flowery"/>
     <property name="encounter" value="flowery"/>

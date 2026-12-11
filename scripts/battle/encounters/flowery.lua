@@ -7,7 +7,7 @@ function Flowery:init()
     self.text = "* The air is filled with the smell of icy flowers"
 
     -- Battle music ("battle" is rude buster)
-    self.music = "battle"
+    self.music = "flower_man"
     -- Enables the purple grid battle background
     self.background = true
 

@@ -9,17 +9,17 @@ function Flowery:init()
     self:setActor("flowery")
 
     -- Enemy health
-    self.max_health = 450
-    self.health = 450
+    self.max_health = 7000
+    self.health = 7000
     -- Enemy attack (determines bullet damage)
-    self.attack = 4
+    self.attack = 5
     -- Enemy defense (usually 0)
-    self.defense = 0
+    self.defense = 2
     -- Enemy reward
     self.money = 100
 
     -- Mercy given when sparing this enemy before its spareable (20% for basic enemies)
-    self.spare_points = 20
+    self.spare_points = 0
 
     -- List of possible wave ids, randomly picked each turn
     self.waves = {
@@ -28,9 +28,35 @@ function Flowery:init()
         "movingarena"
     }
 
+     -- Scripted dialogue
+    function Flowery:onTurnStart()
+    local turn = Game.battle.turn_count
+
+    local dialogue = {
+        [1] = "Well, look who showed up!",
+        [2] = "idk yet",
+        [3] = "Kris getting tired yet?\nYes? No? Doesn't matter.",
+        [4] = "You know, things didn't have to be this way...",
+        [5] = "But i guess [color:red]YOU[color:reset]\nlike doing things the hard way",
+        [6] = "I may not know what [color:red]YOU[color:reset] are.",
+        [7] = "or what your goals\nare but it involves hurting others...",
+    }
+
+    self.dialogue_override = dialogue[turn]
+end
+
     -- Dialogue randomly displayed in the enemy's speech bubble
     self.dialogue = {
         "So, what are you guys doing afrer this?"
+    }
+    self.dialogue = {
+        "Test speach!"
+    }
+    self.dialogue = {
+        "jarona!"
+    }
+        self.dialogue = {
+        "Kris getting tired yet? No? \nYes? Doesn't matter."
     }
 
     -- Check text (automatically has "ENEMY NAME - " at the start)
@@ -55,13 +81,13 @@ end
 function Flowery:onAct(battler, name)
     if name == "Smile" then
         -- Give the enemy 100% mercy
-        self:addMercy(100)
+        self:addMercy(0)
         -- Change this enemy's dialogue for 1 turn
         self.dialogue_override = "Nothing is stronger then a flowers dream!"
         -- Act text (since it's a list, multiple textboxes)
         return {
             "* You smile.[wait:5]\n* The Flowery smiles back.",
-            "* It seems the Flowery just wanted\nto see you happy."
+            "* It seems the Flowery just wants\nhis friends back..."
         }
 
     elseif name == "Tell Story" then
@@ -74,7 +100,7 @@ function Flowery:onAct(battler, name)
 
     elseif name == "Standard" then --X-Action
         -- Give the enemy 50% mercy
-        self:addMercy(50)
+        self:addMercy(1)
         if battler.chara.id == "ralsei" then
             -- R-Action text
             return "* Ralsei bowed politely.\n* The Flowery spiritually bowed\nin return."
@@ -84,7 +110,7 @@ function Flowery:onAct(battler, name)
             return
         else
             -- Text for any other character (like Noelle)
-            return "* "..battler.chara:getName().." straightened the\nFlowery's hat."
+            return "* "..battler.chara:getName().." noelle looked at\nFlowery."
         end
     end
 
