@@ -58,6 +58,7 @@ end
         "* The Flowery gives you a winning\nsmile.",
         "* The power of flowers is\nin the air.",
         "* Smells like idk.",
+        "* The petals sway with the cold breeze.",
     }
     -- Text displayed at the bottom of the screen when the enemy has low health
     self.low_health_text = "* The Flowery looks like it's\nabout to fall over."
