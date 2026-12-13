@@ -24,7 +24,7 @@
 
     // The inventory. Contains three darkburgers, a cell phone and a shadow crystal by default.
     "darkInventory": {
-        "items": ["glowshard", "darkburger", "darkburger", "darkburger"],
+        "items": ["glowshard", "GreenTea", "darkburger", "darkburger", "darkburger"],
         "key_items": ["cell_phone", "shadowcrystal"]
     },
 

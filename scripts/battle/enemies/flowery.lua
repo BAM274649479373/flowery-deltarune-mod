@@ -23,9 +23,9 @@ function Flowery:init()
 
     -- List of possible wave ids, randomly picked each turn
     self.waves = {
-        "basic",
-        "aiming",
-        "movingarena",
+        --"basic",
+        --"aiming",
+        --"movingarena",
         "flowerybullet"
     }
 
@@ -33,18 +33,20 @@ function Flowery:init()
     function Flowery:onTurnStart()
     local turn = Game.battle.turn_count
 
-    local dialogue = {
-        [1] = "So this is where it all lead to huh?",
-        [2] = "idk yet",
-        [3] = "Kris getting tired yet?\nYes? No? Doesn't matter.",
-        [4] = "You know, things didn't have to be this way...",
-        [5] = "But i guess [color:red]YOU[color:reset]\nlike doing things the hard way",
-        [6] = "I may not know what [color:red]YOU[color:reset] are.",
-        [7] = "or what your goals\nare but it involves hurting others...",
-        [8] = "well... just know \nthat you won't get any further.",
-    }
-
-    self.dialogue_override = dialogue[turn]
+local dialogue = {
+    [1] = "So this is where it all led to, huh?",
+    [2] = "idk yet",
+    [3] = "Kris, getting tired yet?\nYes? No? Doesn't matter.",
+    [4] = "You know, things didn't have to turn out this way...",
+    [5] = "But I guess [color:red]YOU[color:reset]\nlike doing things the hard way.",
+    [6] = "I may not know what [color:red]YOU[color:reset] are.",
+    [7] = "Or what you're after...\nBut I know who's getting hurt.",
+    [8] = "Well... just know\nthat you won't get any further.",
+    [9] = "Who knows? Maybe in a different root,\nwe could've been friends...",
+    [10] = "But who am I kidding?\nYou two have already made your choice.",
+}
+    
+self.dialogue_override = dialogue[turn]
 end
 
     -- Dialogue randomly displayed in the enemy's speech bubble
@@ -74,7 +76,7 @@ function Flowery:onAct(battler, name)
         -- Give the enemy 100% mercy
         self:addMercy(0)
         -- Change this enemy's dialogue for 1 turn
-        self.dialogue_override = "Nothing is stronger then a flowers dream!"
+        -- self.dialogue_override = "Nothing is stronger then a flowers dream!"
         -- Act text (since it's a list, multiple textboxes)
         return {
             "* You smile.[wait:5]\n* The Flowery smiles back.",
