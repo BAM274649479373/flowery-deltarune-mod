@@ -25,7 +25,8 @@ function Flowery:init()
     self.waves = {
         "basic",
         "aiming",
-        "movingarena"
+        "movingarena",
+        "flowerybullet"
     }
 
      -- Scripted dialogue
@@ -33,13 +34,14 @@ function Flowery:init()
     local turn = Game.battle.turn_count
 
     local dialogue = {
-        [1] = "Well, look who showed up!",
+        [1] = "So this is where it all lead to huh?",
         [2] = "idk yet",
         [3] = "Kris getting tired yet?\nYes? No? Doesn't matter.",
         [4] = "You know, things didn't have to be this way...",
         [5] = "But i guess [color:red]YOU[color:reset]\nlike doing things the hard way",
         [6] = "I may not know what [color:red]YOU[color:reset] are.",
         [7] = "or what your goals\nare but it involves hurting others...",
+        [8] = "well... just know \nthat you won't get any further.",
     }
 
     self.dialogue_override = dialogue[turn]
@@ -57,7 +59,7 @@ end
     self.text = {
         "* The Flowery gives you a winning\nsmile.",
         "* The power of flowers is\nin the air.",
-        "* Smells like idk.",
+        "* Seems like this fight is still in its beta...",
         "* The petals sway with the cold breeze.",
     }
     -- Text displayed at the bottom of the screen when the enemy has low health
@@ -82,7 +84,7 @@ function Flowery:onAct(battler, name)
     elseif name == "Standard" then --X-Action
         -- Give the enemy 50% mercy
         self:addMercy(1)
-        return "* "..battler.chara:getName().." looked at\nFlowery."
+        return "* "..battler.chara:getName().." glares at\nFlowery."
     end
 
     -- If the act is none of the above, run the base onAct function
